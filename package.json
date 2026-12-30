@@ -10,9 +10,12 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@hookform/resolvers": "^7.1.0",
     "axios": "^1.23.0",
+    "joi": "^18.3.2",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "react-dom": "^19.3.1",
+    "react-hook-form": "^7.94.0"
   },
   "devDependencies": {
     "@types/react": "^19.3.4",
