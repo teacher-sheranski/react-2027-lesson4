@@ -1,11 +1,11 @@
 import './App.css'
-import RegisterRHFJoi from './RegisterRHFJoi'
+import React19Form from './React19Form'
 
 function App() {
 
   return (
     <>
-      <RegisterRHFJoi />
+      <React19Form />
     </>
   )
 }
