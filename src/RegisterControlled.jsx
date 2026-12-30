@@ -1,5 +1,6 @@
 import axios from 'axios';
 import { useState } from 'react'
+import Field from './Field';
 
 export default function RegisterControlled() {
     const [user, setUser] = useState({
@@ -79,12 +80,17 @@ export default function RegisterControlled() {
                     value={user.email} onChange={changeUser} />
                 <p className='error'>{errors.email}</p>
             </div>
-            <div>
+            {/* <div>
                 <label htmlFor="password">Password:</label>
                 <input type="password" id="password" name="password"
                     value={user.password} onChange={changeUser} />
                 <p className='error'>{errors.password}</p>
-            </div>
+            </div> */}
+
+            <Field label='Password:' errors={errors.password}  value={user.password} onChange={changeUser} /> 
+
+            <Field label='Address:' className='my-input' errors={errors.address} value={user.address} onChange={changeUser} />
+            
             <button>Register</button>
         </form>
     )

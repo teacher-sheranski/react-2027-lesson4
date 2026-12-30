@@ -1,11 +1,11 @@
 import './App.css'
-import Register from './Register'
+import RegisterControlled from './RegisterControlled'
 
 function App() {
 
   return (
     <>
-     <Register />
+     <RegisterControlled />
     </>
   )
 }
