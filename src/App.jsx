@@ -1,11 +1,11 @@
 import './App.css'
-import RegisterRHF from './RegisterRHF'
+import RegisterRHFJoi from './RegisterRHFJoi'
 
 function App() {
 
   return (
     <>
-      <RegisterRHF />
+      <RegisterRHFJoi />
     </>
   )
 }

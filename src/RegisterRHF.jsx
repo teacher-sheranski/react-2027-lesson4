@@ -31,9 +31,10 @@ export default function RegisterRHF() {
             </div>
             <div>
                 <label htmlFor="password">Password: </label>
-                <input id='password' {...register('password', { minLength: 4, maxLength: 8 })} />
-                {errors.password?.type === 'minLength' && <p style={{ color: 'red' }}>אורך מינימלי הוא 4 תווים</p>}
-                {errors.password?.type === 'maxLength' && <p style={{ color: 'red' }}>אורך מקסימלי הוא 8 תווים</p>}
+                <input id='password' type="password" {...register('password')} />
+                <p>{errors.password?.message}</p>
+                {errors.password && <p style={{ color: 'red' }}>אורך מינימלי הוא 4 תווים</p>}
+                {errors.password && <p style={{ color: 'red' }}>אורך מקסימלי הוא 8 תווים</p>}
             </div>
 
             <button>OK</button>
