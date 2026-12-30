@@ -1,6 +1,8 @@
 import { joiResolver } from "@hookform/resolvers/joi"
 import { useForm } from "react-hook-form"
+import { useState } from "react"
 import Joi from "joi"
+import { registerUser } from './api';
 
 const mySchema = Joi.object({
     username: Joi.string().pattern(/^[A-Za-z ]+$/).required()
@@ -25,6 +27,7 @@ const mySchema = Joi.object({
 });
 
 export default function RegisterRHFJoi() {
+    const [message, setMessage] = useState('');
     const {
         register, // נקשר את האינפוטים למשתנים בהוק של הטופס
         handleSubmit, // פונקציה שתעטוף את פונקצית הסבמיט כדי לבצע כמו אקשן
@@ -34,9 +37,14 @@ export default function RegisterRHFJoi() {
         defaultValues: { username: 'ploni almoni', email: 'example@gmail.com' }
     });
 
-    const mySubmit = (formData) => {
+    const mySubmit = async (formData) => {
         // לא מגיע לכאן אם יש שגיאות כי הפונקציה לא תופעל
-        console.log(Object.fromEntries(formData));
+        try {
+            await registerUser(formData);
+            setMessage('נרשמת בהצלחה');
+        } catch {
+            setMessage('ההרשמה נכשלה');
+        }
     };
 
     return (
@@ -59,6 +67,7 @@ export default function RegisterRHFJoi() {
             </div>
 
             <button>OK</button>
+            <p role="status">{message}</p>
         </form>
     );
 }

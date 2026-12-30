@@ -1,24 +1,29 @@
-import axios from 'axios';
-import { useEffect, useRef, useState } from 'react'
-import Field from './Field';
+import { useState } from 'react'
+import { registerUser } from './api';
 
 // טופס לא מבוקר - UnControlled
 // הנתונים לא נשמרים בסטייט בכל שינוי
 // משתמשים בהם רק בלחיצה על כפתור שליחה
 
 export default function RegisterUnControlled2() {
-    const saveUser = (formData) => {
+    const [message, setMessage] = useState('');
+
+    const saveUser = async (formData) => {
         // formData - name כל נתוני הטופס לפי
 
         // אוטומטית מונע פעולת ברירת מחדל - רענון הדף
 
-        // const user = {
-        //     username: formData.get('username'),
-        //     email: formData.get('email'),
-        //     password: formData.get('password'),
-        // };
-        const user = Object.fromEntries(formData);
-        console.log(`send to server...`, user);
+        const user = {
+            username: formData.get('username'),
+            email: formData.get('email'),
+            password: formData.get('password'),
+        };
+        try {
+            await registerUser(user);
+            setMessage('נרשמת בהצלחה');
+        } catch {
+            setMessage('ההרשמה נכשלה');
+        }
     };
 
     return (
@@ -41,6 +46,7 @@ export default function RegisterUnControlled2() {
                 <input type="checkbox" id="agree" name="agree" defaultChecked />
             </div>
             <button>Register</button>
+            <p role="status">{message}</p>
         </form>
     )
 }

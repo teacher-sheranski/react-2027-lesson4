@@ -1,6 +1,6 @@
-import axios from 'axios';
 import { useState } from 'react'
 import Field from './Field';
+import { registerUser } from './api';
 
 export default function RegisterControlled() {
     const [user, setUser] = useState({
@@ -55,15 +55,13 @@ export default function RegisterControlled() {
         ev.preventDefault();
         
         if (checkErrors1()) {
-            alert('נרשמת בהצלחה');
+            try {
+                await registerUser(user);
+                alert('נרשמת בהצלחה');
+            } catch {
+                alert('ההרשמה נכשלה');
+            }
         }
-        // try {
-        //     await axios.post(
-        //         'https://adi-teacher-api.onrender.com/users/register', user);
-        // } catch {
-        //     return { error: 'ההרשמה נכשלה', user };
-        // }
-        // return { message: 'נרשמת בהצלחה', user: {} };
     };
 
     return (
@@ -71,7 +69,7 @@ export default function RegisterControlled() {
             <div>
                 <label htmlFor="username">Username:</label>
                 <input type="text" id="username" name="username"
-                    value={user.name} onChange={changeUser} />
+                    value={user.username} onChange={changeUser} />
                 {errors.username && <p className='error'>Error: {errors.username}</p>}
             </div>
             <div>
@@ -92,6 +90,7 @@ export default function RegisterControlled() {
             <Field label='Address:' className='my-input' errors={errors.address} value={user.address} onChange={changeUser} />
             
             <button>Register</button>
+            <p role="status">{message}</p>
         </form>
     )
 }

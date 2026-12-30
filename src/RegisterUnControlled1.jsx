@@ -1,6 +1,5 @@
-import axios from 'axios';
 import { useEffect, useRef, useState } from 'react'
-import Field from './Field';
+import { registerUser } from './api';
 
 // טופס לא מבוקר - UnControlled
 // הנתונים לא נשמרים בסטייט בכל שינוי
@@ -10,15 +9,16 @@ import Field from './Field';
 // לטפסים פשוטים, ללא בדיקות תקינות בעת הקלדה
 // גם כאשר נרצה לתפוס תגית שעל המסך
 export default function RegisterUnControlled1() {
-    const usernameInput = useRef();
-    const emailInput = useRef();
-    const passwordInput = useRef();
+    const usernameInput = useRef(null);
+    const emailInput = useRef(null);
+    const passwordInput = useRef(null);
+    const [message, setMessage] = useState('');
 
     useEffect(() => {
         passwordInput.current.focus();
     }, []);
 
-    const saveUser = (ev) => {
+    const saveUser = async (ev) => {
         // למנוע פעולת ברירת מחדל - רענון הדף
         ev.preventDefault();
 
@@ -27,7 +27,12 @@ export default function RegisterUnControlled1() {
             email: emailInput.current.value,
             password: passwordInput.current.value,
         };
-        console.log(`send to server...`, user);
+        try {
+            await registerUser(user);
+            setMessage('נרשמת בהצלחה');
+        } catch {
+            setMessage('ההרשמה נכשלה');
+        }
     };
 
     return (
@@ -45,6 +50,7 @@ export default function RegisterUnControlled1() {
                 <input type="password" id="password" name="password" ref={passwordInput} />
             </div>
             <button>Register</button>
+            <p role="status">{message}</p>
         </form>
     )
 }

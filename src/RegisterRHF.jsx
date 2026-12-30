@@ -1,4 +1,5 @@
 import { useForm } from 'react-hook-form';
+import { registerUser } from './api';
 
 // useForm הוק שמוגדר בספריה שהתקנו
 // מנהל נתוני טופס כולל ערכי ברירת מחדל, בדיקת שגיאות
@@ -12,9 +13,14 @@ export default function RegisterRHF() {
         defaultValues: { username: 'ploni almoni', email: 'example@gmail.com' }
     });
 
-    const mySubmit = (formData) => {
+    const mySubmit = async (formData) => {
         // לא מגיע לכאן אם יש שגיאות כי הפונקציה לא תופעל
-        console.log(Object.entries(formData));
+        try {
+            await registerUser(formData);
+            alert('נרשמת בהצלחה');
+        } catch {
+            alert('ההרשמה נכשלה');
+        }
     };
 
     return (
