@@ -6,7 +6,8 @@ export default function RegisterControlled() {
     const [user, setUser] = useState({
         username: 'ploni almoni',
         email: '',
-        password: ''
+        password: '',
+        address: ''
     });
     const [errors, setErrors] = useState({});
 
@@ -85,9 +86,11 @@ export default function RegisterControlled() {
                 <p className='error'>{errors.password}</p>
             </div> */}
 
-            <Field label='Password:' errors={errors.password}  value={user.password} onChange={changeUser} /> 
+            <Field label='Password:' name='password' type='password'
+                errors={errors.password} value={user.password} onChange={changeUser} />
 
-            <Field label='Address:' className='my-input' errors={errors.address} value={user.address} onChange={changeUser} />
+            <Field label='Address:' name='address' className='my-input'
+                errors={errors.address} value={user.address} onChange={changeUser} />
             
             <button>Register</button>
         </form>
