@@ -90,7 +90,6 @@ export default function RegisterControlled() {
             <Field label='Address:' className='my-input' errors={errors.address} value={user.address} onChange={changeUser} />
             
             <button>Register</button>
-            <p role="status">{message}</p>
         </form>
     )
 }
